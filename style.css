@@ -27,9 +27,17 @@ h1 {
   line-height: 1;
 }
 
-img {
-  display: block;
-  width: min(15rem, 70vw);
-  height: auto;
-  border-radius: 0.75rem;
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: 0.2em;
 }
