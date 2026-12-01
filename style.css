@@ -1,18 +1,35 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
 body {
-        margin: 0;
-        padding: 0;
-        text-align: center;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 2rem 1rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
 }
 
 h1 {
-        padding-top: 4em;
-}
-
-p {
-        margin: 2em 0;
+  margin: 0;
+  font-size: clamp(3rem, 12vw, 5rem);
+  line-height: 1;
 }
 
 img {
-        width: 40em;
-        max-width: 90%;
+  display: block;
+  width: min(15rem, 70vw);
+  height: auto;
+  border-radius: 0.75rem;
 }
