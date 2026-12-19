@@ -191,5 +191,4 @@ details.card[open] summary { grid-template-columns: auto 1fr auto; justify-items
 .card-body { padding: 0.5rem 1.1rem 1.1rem; background: var(--panel); }
 .card-body h5:first-child { margin-top: 0.5rem; }
 
-.credits { max-width: 46rem; margin: 0 auto; padding: 0 0.25rem; font-size: 0.85rem; }
-.credits p { margin: 0; }
+.credits { margin: 1.5rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--lo); font-size: 0.8rem; }
