@@ -61,7 +61,7 @@
     function scale() {
       var u = VB[2] / (wmap.clientWidth || W0);
       var sh = wmap.querySelector('.wm-shadow'); if (sh) sh.setAttribute('transform', 'translate(' + 3 * u + ' ' + 2 * u + ')');
-      wmap.querySelectorAll('.wm-city circle').forEach(function (c) { c.setAttribute('r', 5 * u); c.style.strokeWidth = 1.5 * u; });
+      wmap.querySelectorAll('.wm-city circle, .wm-lived circle').forEach(function (c) { c.setAttribute('r', 5 * u); c.style.strokeWidth = 1.5 * u; });
       wmap.querySelectorAll('.wm-label').forEach(function (t) {
         var c = t.previousElementSibling;
         t.setAttribute('font-size', 13 * u); t.style.strokeWidth = 4 * u;
@@ -101,6 +101,12 @@
       e.addEventListener('keydown', function (ev) { if (e.tagName !== 'BUTTON' && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); zoom(e.getAttribute('data-zoom')); } });
     });
     reset.addEventListener('click', function () { zoom(null); });
+    var lv = document.querySelector('.map-lived');
+    if (lv) lv.addEventListener('click', function () {
+      var on = lv.getAttribute('aria-pressed') !== 'true';
+      lv.setAttribute('aria-pressed', on);
+      wmap.querySelectorAll('.wm-lived').forEach(function (g) { g.classList.toggle('off', !on); });
+    });
     window.addEventListener('resize', scale);
     scale();
   }

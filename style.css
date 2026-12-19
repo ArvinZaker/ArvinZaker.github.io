@@ -198,7 +198,6 @@ details.card[open] summary { grid-template-columns: auto 1fr auto; justify-items
 
 .map-dot { fill: var(--dot); stroke: var(--mark); stroke-width: 1.5; }
 .route-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; }
-.route-plane { fill: var(--ink); stroke: var(--panel); stroke-width: 0.6; paint-order: stroke; }
 ol.route { margin: 0 0 1rem; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; counter-reset: stop; }
 ol.route li { counter-increment: stop; padding: 0.25rem 0.6rem; background: var(--face); color: var(--ink); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--under); font-size: 0.9rem; }
 ol.route li::before { content: counter(stop) ". "; font-weight: bold; }
@@ -250,10 +249,10 @@ ul.list.places li:nth-child(even) > button { margin-left: 1rem; width: calc(100%
 .wm-city.on { opacity: 1; }
 .wm-label { fill: var(--ink); paint-order: stroke; stroke: var(--panel); font-family: inherit; }
 .route-line { vector-effect: non-scaling-stroke; }
-.map-tools { display: flex; justify-content: flex-end; margin-bottom: 0.4rem; }
-.map-reset { font: inherit; font-size: 0.85rem; min-height: 44px; padding: 0 0.9rem; cursor: pointer; background: var(--face); color: var(--ink);
+.map-tools { display: flex; justify-content: flex-end; gap: 0.5rem; margin-bottom: 0.4rem; }
+.map-reset, .map-lived { font: inherit; font-size: 0.85rem; min-height: 44px; padding: 0 0.9rem; cursor: pointer; background: var(--face); color: var(--ink);
   border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--under); }
-.map-reset[aria-pressed="true"] { transform: translate(4px, 2px); box-shadow: none; border-color: var(--lo) var(--hi) var(--hi) var(--lo); background: var(--panel); }
+.map-reset[aria-pressed="true"], .map-lived[aria-pressed="true"] { transform: translate(4px, 2px); box-shadow: none; border-color: var(--lo) var(--hi) var(--hi) var(--lo); background: var(--panel); }
 button.place { display: block; width: 100%; box-sizing: border-box; min-height: 44px; padding: 0.5rem 0.75rem; text-align: left; font: inherit; cursor: pointer; color: var(--ink); background: var(--face);
   border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
   box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--side), 6px 3px 0 var(--under), 8px 4px 0 var(--under); }
@@ -280,3 +279,8 @@ button.place:active { transform: translate(8px, 4px); box-shadow: none; }
 
 .net-lines .tunnel path { fill: none; stroke: #e8731a; stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .net-key i.k-tun { border-top: 3px dotted #e8731a; }
+.lived-dot { fill: var(--ink); stroke: var(--panel); stroke-width: 1.5; }
+.wm-lived { transition: opacity 200ms; }
+.wm-lived.off { opacity: 0; pointer-events: none; }
+.lived-h { margin: 0.75rem 0 0.4rem; }
+@media (prefers-reduced-motion: reduce) { .wm-lived { transition: none; } }
