@@ -267,8 +267,10 @@ button.place:active { transform: translate(8px, 4px); box-shadow: none; }
 .net-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--ink); }
 .net-key i { display: inline-block; width: 1.6rem; vertical-align: middle; border-top: 3px solid var(--ink); }
 .net-key i.k-vpn { border-top: 2px dashed var(--mark); }
-.strip { display: flex; align-items: center; gap: 0.25rem; min-width: 34rem; padding: 0.5rem 0 1.5rem; }
+.strip { display: flex; align-items: center; gap: 0.15rem; min-width: 38rem; padding: 0.5rem 0 1.5rem; }
 .strip-link { flex: 0 0 1rem; border-top: 4px solid var(--ink); }
+.strip-link.tunnel { flex: 0 0 0.9rem; border-top: 3px dashed var(--mark); }
+.strip-box > .strip-link { flex: 0 0 0.75rem; }
 .strip-box { position: relative; flex: 1; display: flex; justify-content: space-around; align-items: center; gap: 0.25rem; padding: 1.4rem 0.25rem 0.5rem; border: 2px solid var(--lo); background: color-mix(in srgb, var(--face) 45%, transparent); }
 .strip-box small { position: absolute; left: 6px; top: 2px; font-weight: bold; color: var(--ink); }
 .net-node.flow { position: relative; left: auto; top: auto; transform: none; }

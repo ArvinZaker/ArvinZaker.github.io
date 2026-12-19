@@ -422,19 +422,22 @@
           </div>
           <p class="net-key"><span><i class="k-wire"></i> cable</span><span><i class="k-vpn"></i> Tailscale</span><span><b>ssh</b> how I log in to the supercomputers</span></p>
           <h4 class="selfhost-h">What I host for myself</h4>
+          <p class="net-key"><span><i class="k-wire"></i> cable</span><span><i class="k-vpn"></i> tunnel my server opens out to Cloudflare</span></p>
           <div class="net-scroll">
-            <div class="strip" role="group" aria-label="My self-hosted services are reachable from the internet only through a Cloudflare Tunnel with Zero Trust access.">
-              <div class="net-node flow  still"><img class="machine-gif" src="img/computers/internet.gif" alt="" width="64" height="64"><span class="net-name">Internet</span></div>
-              <span class="strip-link"></span>
-              <button type="button" class="net-node flow e2" aria-describedby="tip-cloudflare"><img class="machine-gif" src="img/computers/cloudflare.gif" alt="" width="64" height="64"><span class="net-name">Cloudflare</span><span class="net-tip" role="tooltip" id="tip-cloudflare">The locked front door. Only people I let in get through.</span></button>
-              <span class="strip-link"></span>
-              <div class="strip-box"><small>On my server</small>
+            <div class="strip" role="group" aria-label="My self-hosted services run on the server in Toronto. The server connects through the home router out to the internet and opens a Cloudflare Tunnel. Visitors reach the services only through Cloudflare, which checks who they are first.">
+              <div class="strip-box"><small>Toronto</small>
                 <button type="button" class="net-node flow w2" aria-describedby="tip-immich"><img class="machine-gif" src="img/computers/immich.gif" alt="" width="64" height="64"><span class="net-name">Immich</span><span class="net-tip" role="tooltip" id="tip-immich">Keeps my photos safe and mine.</span></button>
                 <button type="button" class="net-node flow " aria-describedby="tip-jellyfin"><img class="machine-gif" src="img/computers/jellyfin.gif" alt="" width="64" height="64"><span class="net-name">Jellyfin</span><span class="net-tip" role="tooltip" id="tip-jellyfin">My own movie night, no subscriptions.</span></button>
                 <button type="button" class="net-node flow " aria-describedby="tip-bitwarden"><img class="machine-gif" src="img/computers/bitwarden.gif" alt="" width="64" height="64"><span class="net-name">Bitwarden</span><span class="net-tip" role="tooltip" id="tip-bitwarden">Remembers every password so I do not have to.</span></button>
                 <button type="button" class="net-node flow " aria-describedby="tip-picoshare"><img class="machine-gif" src="img/computers/picoshare.gif" alt="" width="64" height="64"><span class="net-name">PicoShare</span><span class="net-tip" role="tooltip" id="tip-picoshare">Sends big files to friends with one link.</span></button>
                 <button type="button" class="net-node flow e" aria-describedby="tip-vikunja"><img class="machine-gif" src="img/computers/vikunja.gif" alt="" width="64" height="64"><span class="net-name">Vikunja</span><span class="net-tip" role="tooltip" id="tip-vikunja">Keeps my tasks in order.</span></button>
+                <span class="strip-link"></span>
+                <div class="net-node flow  still"><img class="machine-gif" src="img/computers/router.gif" alt="" width="64" height="64"><span class="net-name">Router</span></div>
               </div>
+              <span class="strip-link tunnel"></span>
+              <div class="net-node flow  still"><img class="machine-gif" src="img/computers/internet.gif" alt="" width="64" height="64"><span class="net-name">Internet</span></div>
+              <span class="strip-link tunnel"></span>
+              <button type="button" class="net-node flow e2" aria-describedby="tip-cloudflare"><img class="machine-gif" src="img/computers/cloudflare.gif" alt="" width="64" height="64"><span class="net-name">Cloudflare</span><span class="net-tip" role="tooltip" id="tip-cloudflare">The locked front door. My server calls out to it, and only people I let in get through.</span></button>
             </div>
           </div>
           <div class="photos" data-photos="computers"></div>
