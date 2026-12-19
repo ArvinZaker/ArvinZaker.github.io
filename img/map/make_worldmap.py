@@ -30,14 +30,26 @@ def ring_pts(idx):
         a = arcs[i] if i >= 0 else arcs[~i][::-1]
         out += a if not out else a[1:]
     return out
+def draw(r, off):
+    d = f"M{r[0][0] + off:g} {r[0][1]:g}"; px, py = r[0][0] + off, r[0][1]
+    for x, y in r[1:]:
+        x += off; d += f"l{round(x - px, 1):g} {round(y - py, 1):g}"; px, py = x, y
+    return d + "z"
 def d_of(rings):
     d = ""
     for r in rings:
         if len(r) < 4: continue
-        d += f"M{r[0][0]:g} {r[0][1]:g}"; px, py = r[0]
-        for x, y in r[1:]:
-            d += f"l{round(x - px, 1):g} {round(y - py, 1):g}"; px, py = x, y
-        d += "z"
+        # A ring that crosses the 180 degree line jumps from one map edge to the other. Unwrap it so it
+        # stays one continuous shape, then draw it once per edge it reaches so nothing is cut or striped.
+        un = [r[0]]; shift = 0.0; wrapped = False
+        for (x0, _), (x1, y1) in zip(r, r[1:]):
+            if x1 - x0 > W / 2: shift -= W; wrapped = True
+            elif x0 - x1 > W / 2: shift += W; wrapped = True
+            un.append((round(x1 + shift, 1), y1))
+        if not wrapped: d += draw(r, 0); continue
+        lo = min(p[0] for p in un); hi = max(p[0] for p in un)
+        for off in (-W, 0, W):
+            if hi + off > 0 and lo + off < W: d += draw(un, off)
     return d
 def rings_of(g):
     polys = g["arcs"] if g["type"] == "MultiPolygon" else [g["arcs"]]
