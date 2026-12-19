@@ -4,18 +4,21 @@
   --bg: #e9d8bd;  --face: #c9a074;  --hi: #fff3dc;  --lo: #6b4630;
   --side: #a77d55;  --under: #7d5a3d;  --panel: #f6ead6;
   --ink: #2e1b0c;  --dim: #5a3d24;  --bar-ink: #2e1b0c;
+  --mark: #6b4630;  --dot: #fff3dc;
   font-family: "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace;
 }
 :root[data-theme="dark"] {
   --bg: #5a3b27;  --face: #8a6243;  --hi: #e6c9a0;  --lo: #4a2e1c;
   --side: #6e4a31;  --under: #3d2616;  --panel: #7a5238;
   --ink: #f6ead6;  --dim: #ead6b6;  --bar-ink: #3a2314;
+  --mark: #e6c9a0;  --dot: #3d2616;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #5a3b27;  --face: #8a6243;  --hi: #e6c9a0;  --lo: #4a2e1c;
     --side: #6e4a31;  --under: #3d2616;  --panel: #7a5238;
     --ink: #f6ead6;  --dim: #ead6b6;  --bar-ink: #3a2314;
+  --mark: #e6c9a0;  --dot: #3d2616;
   }
 }
 * { box-sizing: border-box; }
@@ -192,3 +195,18 @@ details.card[open] summary { grid-template-columns: auto 1fr auto; justify-items
 .card-body h5:first-child { margin-top: 0.5rem; }
 
 .credits { margin: 1.5rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--lo); font-size: 0.8rem; }
+
+/* travel: stepped "lived" stairs and the world map */
+.stairs { list-style: none; margin: 0 0 1.5rem; padding: 0 8px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; align-items: end; }
+.step { display: grid; gap: 0.15rem; align-content: start; padding: 0.6rem 0.75rem; background: var(--face); color: var(--ink);
+  border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--side), 6px 3px 0 var(--under), 8px 4px 0 var(--under); }
+.step.s1 { min-height: 6.5rem; } .step.s2 { min-height: 8.5rem; } .step.s3 { min-height: 10.5rem; }
+.step span { font-size: 0.9rem; }
+.map { width: 100%; height: auto; display: block; margin: 0.5rem 0 1.25rem; }
+.map-shadow use { fill: var(--under); }
+.map-land { fill: var(--face); }
+.map-visited { fill: var(--mark); }
+.map-dot { fill: var(--dot); stroke: var(--mark); stroke-width: 1.5; }
+ul.list.places li:nth-child(even) > span { margin-left: 1rem; }
+@media (max-width: 36rem) { .stairs { grid-template-columns: 1fr; } .step.s1, .step.s2, .step.s3 { min-height: 0; } ul.list.places li:nth-child(even) > span { margin-left: 0; } }
