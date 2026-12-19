@@ -190,3 +190,6 @@ details.card[open] { grid-column: 1 / -1; }
 details.card[open] summary { grid-template-columns: auto 1fr auto; justify-items: start; align-items: center; gap: 1rem; text-align: left; border-bottom: 2px solid var(--lo); }
 .card-body { padding: 0.5rem 1.1rem 1.1rem; background: var(--panel); }
 .card-body h5:first-child { margin-top: 0.5rem; }
+
+.credits { max-width: 46rem; margin: 0 auto; padding: 0 0.25rem; font-size: 0.85rem; }
+.credits p { margin: 0; }
