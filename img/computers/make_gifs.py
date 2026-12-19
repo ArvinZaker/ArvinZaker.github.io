@@ -102,8 +102,50 @@ def lock(k):
     box(g, 2, 7, 13, 15, gold if k % 4 else (255, 224, 120)); rect(g, 7, 10, 8, 12, OL)
     return g
 
+def immich(k):
+    g = canvas(); box(g, 1, 2, 14, 13, (250, 240, 214)); rect(g, 2, 3, 13, 12, (150, 200, 235))
+    rect(g, 2, 9, 13, 12, (96, 160, 96)); rect(g, 4, 7, 7, 9, (96, 160, 96)); rect(g, 5, 6, 6, 6, (96, 160, 96))
+    rect(g, 10, 4, 11, 5, (255, 220, 90) if k % 2 else (255, 240, 150))
+    return g
+def jellyfin(k):
+    g = canvas(); box(g, 0, 2, 15, 13, (40, 40, 52))
+    for x in range(1, 15, 3): g[3][x] = (200, 200, 210); g[12][x] = (200, 200, 210)
+    rect(g, 3, 5, 12, 10, (90, 70, 160))
+    for i, y in enumerate((5, 6, 7, 8, 9, 10)):
+        w = 3 - abs(i - 2.5) // 1
+        rect(g, 6, y, 6 + int(max(1, 4 - abs(i - 2.5) * 1.4)), y, (240, 240, 255) if k % 4 else (255, 255, 160))
+    return g
+def bitwarden(k):
+    g = canvas(); blue = (60, 110, 200)
+    for y in range(1, 15):
+        w = 6 if y < 9 else max(0, 6 - (y - 8))
+        rect(g, 8 - w, y, 7 + w, y, OL if y in (1, 14) else blue)
+    for y in range(2, 14):
+        w = 4 if y < 9 else max(0, 4 - (y - 8))
+        if w > 0: rect(g, 8 - w, y, 7 + w, y, (90, 140, 230) if y < 8 else blue)
+    rect(g, 7, 6, 8, 8, (250, 250, 255)); g[9][7] = (250, 250, 255); g[9][8] = (250, 250, 255)
+    return g
+def picoshare(k):
+    g = canvas(); box(g, 1, 8, 14, 14, (200, 170, 120)); rect(g, 2, 9, 13, 9, (230, 205, 160))
+    off = k % 4
+    rect(g, 7, 5 - off, 8, 11 - off, (70, 120, 200)); rect(g, 5, 7 - off, 10, 7 - off, (70, 120, 200)); rect(g, 6, 6 - off, 9, 6 - off, (70, 120, 200)); rect(g, 7, 5 - off, 8, 5 - off, (70, 120, 200))
+    return g
+def cloudflare(k):
+    g = canvas(); org = (244, 130, 32)
+    for (x0, x1, y) in ((5, 10, 1), (3, 12, 2), (2, 13, 3), (1, 14, 4), (1, 14, 5), (1, 14, 6), (1, 14, 7), (1, 14, 8), (1, 14, 9), (2, 13, 10), (3, 12, 11)):
+        rect(g, x0, y, x1, y, org)
+    rect(g, 2, 10, 13, 11, (200, 100, 20)); rect(g, 4, 12, 11, 12, (200, 100, 20))
+    w = (250, 250, 255) if k % 4 else (255, 240, 200)
+    rect(g, 6, 4, 6, 6, w); rect(g, 9, 4, 9, 6, w); rect(g, 7, 3, 8, 3, w); rect(g, 5, 7, 10, 10, w); rect(g, 7, 8, 8, 9, OL)
+    return g
+def vikunja(k):
+    g = canvas(); box(g, 2, 1, 13, 14, (250, 246, 232))
+    for i, y in enumerate((3, 7, 11)):
+        rect(g, 4, y, 5, y + 1, (60, 150, 90) if (i != k % 3) else (150, 220, 170)); rect(g, 7, y, 11, y, (120, 110, 100))
+    return g
+
 def ppm(g): return b"P6 16 16 255\n" + bytes(v for r in g for p in r for v in p)
-for name, fn in (("server-rack", rack), ("old-pc", oldpc), ("modern-pc", modern), ("laptop", laptop), ("router", router), ("phone", phone), ("internet", internet), ("tailscale", tailscale), ("wifi", wifi), ("cluster", cluster), ("lock", lock)):
+for name, fn in (("server-rack", rack), ("old-pc", oldpc), ("modern-pc", modern), ("laptop", laptop), ("router", router), ("phone", phone), ("internet", internet), ("tailscale", tailscale), ("wifi", wifi), ("cluster", cluster), ("lock", lock), ("immich", immich), ("jellyfin", jellyfin), ("bitwarden", bitwarden), ("picoshare", picoshare), ("cloudflare", cloudflare), ("vikunja", vikunja)):
     with tempfile.TemporaryDirectory() as d:
         files = []
         for k in range(4):

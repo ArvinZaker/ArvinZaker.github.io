@@ -214,7 +214,8 @@ ul.list.places li:nth-child(even) > button { margin-left: 1rem; width: calc(100%
 .machine-gif { width: 64px; height: 64px; image-rendering: pixelated; flex: none; display: block; }
 /* network diagram: hover or focus a machine for its description */
 .net { position: relative; aspect-ratio: 1000 / 860; margin: 1rem 0; min-width: 34rem; }
-.net-scroll { overflow-x: auto; padding-bottom: 0.25rem; }
+.net-scroll { padding-bottom: 0.25rem; }
+@media (max-width: 44rem) { .net-scroll { overflow-x: auto; } }
 .net-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
 .net-lines .wire path { fill: none; stroke: var(--ink); stroke-width: 4; vector-effect: non-scaling-stroke; }
 .net-lines .vpn path { fill: none; stroke: var(--mark); stroke-width: 2; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; opacity: 0.8; }
@@ -262,3 +263,15 @@ button.place:active { transform: translate(8px, 4px); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .wm-city { transition: none; } }
 
 .selfhost-h { margin: 1.25rem 0 0.5rem; }
+.net-pill { position: absolute; transform: translate(-50%, -50%); padding: 0 5px; font-size: 0.7rem; font-weight: bold; color: var(--ink); background: var(--panel); border: 1px solid var(--lo); z-index: 1; }
+.net-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--ink); }
+.net-key i { display: inline-block; width: 1.6rem; vertical-align: middle; border-top: 3px solid var(--ink); }
+.net-key i.k-vpn { border-top: 2px dashed var(--mark); }
+.strip { display: flex; align-items: center; gap: 0.25rem; min-width: 34rem; padding: 0.5rem 0 1.5rem; }
+.strip-link { flex: 0 0 1rem; border-top: 4px solid var(--ink); }
+.strip-box { position: relative; flex: 1; display: flex; justify-content: space-around; align-items: center; gap: 0.25rem; padding: 1.4rem 0.25rem 0.5rem; border: 2px solid var(--lo); background: color-mix(in srgb, var(--face) 45%, transparent); }
+.strip-box small { position: absolute; left: 6px; top: 2px; font-weight: bold; color: var(--ink); }
+.net-node.flow { position: relative; left: auto; top: auto; transform: none; }
+.net-node.flow .net-tip { top: 100%; }
+.net-node.flow.e2 .net-tip { left: 0; transform: none; }
+.net-node.flow.w2 .net-tip { left: 0; transform: none; }
