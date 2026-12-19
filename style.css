@@ -232,12 +232,25 @@ ul.list.places li:nth-child(even) > button { margin-left: 1rem; width: calc(100%
 .na-pause[aria-pressed="true"] { background: var(--mark); color: var(--panel); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .na-dev.laptop { animation: none; left: 78.6%; top: 45.9%; } .na-pause { display: none; } }
 @media (max-width: 36rem) { .na-dev .machine-gif { width: 32px; height: 32px; } .na-dev { font-size: 0.65rem; } .na-city { font-size: 0; } }
-ul.machines { list-style: none; margin: 0 0 0.75rem; padding: 0 8px 0 0; display: grid; gap: 0.9rem; }
-.machine { display: flex; align-items: center; gap: 1rem; padding: 0.6rem 0.9rem; background: var(--face); color: var(--ink);
-  border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--side), 6px 3px 0 var(--under), 8px 4px 0 var(--under); }
-.machine small { display: block; }
 .machine-gif { width: 64px; height: 64px; image-rendering: pixelated; flex: none; display: block; }
-ul.machines[hidden] { display: none; }
+/* network diagram: hover or focus a machine for its description */
+.net { position: relative; aspect-ratio: 1000 / 600; margin: 1rem 0; }
+.net-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.net-lines .wire path { fill: none; stroke: var(--ink); stroke-width: 4; vector-effect: non-scaling-stroke; }
+.net-lines .vpn path { fill: none; stroke: var(--mark); stroke-width: 2; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; opacity: 0.8; }
+.net-float { position: absolute; left: 35%; top: 74%; width: 38%; height: 25%; border: 2px dashed var(--lo); background: color-mix(in srgb, var(--panel) 70%, transparent); }
+.net-float small { position: absolute; left: calc(50% - 2.6rem); top: 40%; color: var(--ink); }
+.net-node { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; padding: 0; font: inherit; font-size: 0.75rem; color: var(--ink); background: none; border: 0; cursor: help; z-index: 1; }
+.net-node:hover, .net-node:focus-visible { z-index: 6; }
+.net-node:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.net-name { padding: 1px 4px; background: var(--panel); border: 1px solid var(--lo); }
+.net-wifi { position: absolute; width: 32px; height: 32px; top: -22px; right: -14px; image-rendering: pixelated; }
+.net-tip { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; width: 15rem; max-width: 70vw; padding: 0.5rem 0.65rem; text-align: left; font-size: 0.8rem; line-height: 1.35;
+  color: var(--ink); background: var(--face); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--under); }
+.net-node.w .net-tip { left: 0; transform: none; }
+.net-node.e .net-tip { left: auto; right: 0; transform: none; }
+.net-node:hover .net-tip, .net-node:focus-visible .net-tip { display: block; }
+@media (max-width: 36rem) { .net { aspect-ratio: 1000 / 780; } .net-node .machine-gif { width: 32px; height: 32px; } .net-node { font-size: 0.55rem; } .net-wifi { width: 20px; height: 20px; top: -14px; right: -10px; } }
 
 /* smooth world map: countries are buttons that zoom in */
 .map { width: 100%; height: auto; display: block; margin: 0.5rem 0 1rem; }

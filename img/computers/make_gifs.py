@@ -1,5 +1,5 @@
 """Draws the small animated computer sprites on the Computers cards (own artwork).
-Run: python3 make_gifs.py (needs ImageMagick `magick`). Output: server-rack.gif, old-pc.gif, modern-pc.gif, laptop.gif"""
+Run: python3 make_gifs.py (needs ImageMagick `magick`). Output: server-rack, old-pc, modern-pc, laptop, router, phone, internet, tailscale, wifi (.gif)"""
 import colorsys, os, subprocess, tempfile
 from pathlib import Path
 OUT = Path(__file__).parent
@@ -44,8 +44,53 @@ def laptop(k):
     box(g, 0, 10, 15, 13, (170, 172, 184)); rect(g, 2, 11, 13, 11, (110, 112, 124)); rect(g, 6, 12, 9, 12, (110, 112, 124))
     return g
 
+def router(k):
+    g = canvas(); box(g, 1, 8, 14, 13, (76, 82, 96)); rect(g, 2, 9, 13, 9, (110, 116, 132))
+    for i, x in enumerate((3, 5, 7, 9)):
+        g[11][x] = (80, 220, 110) if (k + i) % 4 != 0 else (30, 80, 40)
+    g[11][12] = (240, 170, 60)
+    rect(g, 3, 1, 3, 7, OL); rect(g, 12, 1, 12, 7, OL); rect(g, 4, 2, 4, 7, (110, 116, 132)); rect(g, 11, 2, 11, 7, (110, 116, 132))
+    if k % 2: g[0][3] = (190, 255, 200); g[0][12] = (190, 255, 200)
+    return g
+def phone(k):
+    g = canvas(); box(g, 4, 0, 11, 15, (34, 34, 42)); rect(g, 5, 2, 10, 13, (60, 120, 190))
+    rect(g, 6, 3, 9, 3, (210, 230, 255)); rect(g, 6, 5, 8, 5, (210, 230, 255)); rect(g, 6, 7, 9, 7, (210, 230, 255))
+    if k % 2: rect(g, 6, 9, 7, 9, (255, 255, 255))
+    rect(g, 7, 14, 8, 14, (110, 112, 124)); rect(g, 7, 1, 8, 1, (110, 112, 124))
+    return g
+def internet(k):
+    g = canvas(); w = (240, 244, 250)
+    for (x0, x1, y) in ((5, 10, 3), (3, 12, 4), (2, 13, 5), (1, 14, 6), (1, 14, 7), (1, 14, 8), (2, 13, 9), (3, 12, 10)):
+        rect(g, x0, y, x1, y, w)
+    rect(g, 2, 11, 13, 11, (170, 180, 200))
+    for x, y in ((4, 5), (8, 4), (11, 7), (6, 8)): g[y][x] = (150, 170, 210)
+    base = [r[:] for r in g]
+    for y in range(16):
+        for x in range(16):
+            if base[y][x] == KEY and any(0 <= y + dy < 16 and 0 <= x + dx < 16 and base[y + dy][x + dx] != KEY for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): g[y][x] = OL
+    dot = [(3, 13), (7, 13), (11, 13), (7, 14)][k % 4]; g[dot[1]][dot[0]] = (90, 170, 255)  # traffic going out
+    return g
+def tailscale(k):
+    g = canvas(); on = (244, 247, 255); dim = (96, 100, 128)
+    for r in range(3):
+        for c in range(3):
+            lit = r > 0 and ((r * 3 + c + k) % 9) != 0
+            if r == 0: lit = False
+            box(g, 1 + c * 5, 1 + r * 5, 4 + c * 5, 4 + r * 5, on if lit else dim)
+    return g
+def wifi(k):
+    g = canvas(); c = (60, 120, 190); dim = (190, 205, 225)
+    for i, r in enumerate((4, 7, 10)):
+        col = c if (k + 3 - i) % 4 != 0 else dim
+        for y in range(0, 13):
+            for x in range(16):
+                d = ((x - 7.5) ** 2 + (y - 12.5) ** 2) ** .5
+                if r - .7 <= d <= r + .7 and abs(x - 7.5) <= (12.5 - y) * 1.0: g[y][x] = col
+    rect(g, 7, 12, 8, 13, c)
+    return g
+
 def ppm(g): return b"P6 16 16 255\n" + bytes(v for r in g for p in r for v in p)
-for name, fn in (("server-rack", rack), ("old-pc", oldpc), ("modern-pc", modern), ("laptop", laptop)):
+for name, fn in (("server-rack", rack), ("old-pc", oldpc), ("modern-pc", modern), ("laptop", laptop), ("router", router), ("phone", phone), ("internet", internet), ("tailscale", tailscale), ("wifi", wifi)):
     with tempfile.TemporaryDirectory() as d:
         files = []
         for k in range(4):
