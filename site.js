@@ -105,13 +105,13 @@
     scale();
   }
 
-  /* computers: city buttons on the map show that city's machines */
-  var cityBtns = Array.prototype.slice.call(document.querySelectorAll('.city-btn'));
-  cityBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      cityBtns.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
-      document.querySelectorAll('ul.machines[data-city]').forEach(function (l) { l.hidden = l.getAttribute('data-city') !== b.getAttribute('data-city'); });
-    });
+  /* computers: the laptop travels the map; the button pauses it */
+  var pause = document.querySelector('.na-pause');
+  if (pause) pause.addEventListener('click', function () {
+    var on = pause.getAttribute('aria-pressed') !== 'true';
+    pause.setAttribute('aria-pressed', on);
+    pause.textContent = on ? 'Resume the laptop' : 'Pause the laptop';
+    pause.parentNode.classList.toggle('paused', on);
   });
 
   /* photo slots: photos/manifest.json lists each photo and where it goes */
