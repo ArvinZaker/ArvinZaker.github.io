@@ -196,17 +196,19 @@ details.card[open] summary { grid-template-columns: auto 1fr auto; justify-items
 
 .credits { margin: 1.5rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--lo); font-size: 0.8rem; }
 
-/* travel: stepped "lived" stairs and the world map */
-.stairs { list-style: none; margin: 0 0 1.5rem; padding: 0 8px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; align-items: end; }
-.step { display: grid; gap: 0.15rem; align-content: start; padding: 0.6rem 0.75rem; background: var(--face); color: var(--ink);
-  border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
-  box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--side), 6px 3px 0 var(--under), 8px 4px 0 var(--under); }
-.step.s1 { min-height: 6.5rem; } .step.s2 { min-height: 8.5rem; } .step.s3 { min-height: 10.5rem; }
-.step span { font-size: 0.9rem; }
-.map { width: 100%; height: auto; display: block; margin: 0.5rem 0 1.25rem; }
-.map-shadow use { fill: var(--under); }
-.map-land { fill: var(--face); }
-.map-visited { fill: var(--mark); }
+/* tile world map: one tile layer reused by the About route map and the Travel map */
+.map { width: 100%; height: auto; display: block; margin: 0.5rem 0 1rem; }
+.map-lived { --tm-vis: var(--face); --tm-liv: var(--mark); }
+.map-travel { --tm-vis: var(--mark); --tm-liv: var(--mark); }
+.tm-shadow path { fill: var(--under); }
+.tm-land { fill: var(--face); stroke: var(--panel); stroke-width: 1; }
+.tm-vis { fill: var(--tm-vis); stroke: var(--panel); stroke-width: 1; }
+.tm-liv { fill: var(--tm-liv); stroke: var(--panel); stroke-width: 1; }
 .map-dot { fill: var(--dot); stroke: var(--mark); stroke-width: 1.5; }
+.route-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; }
+.route-plane { fill: var(--ink); stroke: var(--panel); stroke-width: 0.6; paint-order: stroke; }
+ol.route { margin: 0 0 1rem; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; counter-reset: stop; }
+ol.route li { counter-increment: stop; padding: 0.25rem 0.6rem; background: var(--face); color: var(--ink); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--under); font-size: 0.9rem; }
+ol.route li::before { content: counter(stop) ". "; font-weight: bold; }
 ul.list.places li:nth-child(even) > span { margin-left: 1rem; }
-@media (max-width: 36rem) { .stairs { grid-template-columns: 1fr; } .step.s1, .step.s2, .step.s3 { min-height: 0; } ul.list.places li:nth-child(even) > span { margin-left: 0; } }
+@media (max-width: 36rem) { ul.list.places li:nth-child(even) > span { margin-left: 0; } }
