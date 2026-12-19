@@ -105,15 +105,6 @@
     scale();
   }
 
-  /* computers: the laptop travels the map; the button pauses it */
-  var pause = document.querySelector('.na-pause');
-  if (pause) pause.addEventListener('click', function () {
-    var on = pause.getAttribute('aria-pressed') !== 'true';
-    pause.setAttribute('aria-pressed', on);
-    pause.textContent = on ? 'Resume the laptop' : 'Pause the laptop';
-    pause.parentNode.classList.toggle('paused', on);
-  });
-
   /* photo slots: photos/manifest.json lists each photo and where it goes */
   fetch('photos/manifest.json').then(function (r) { return r.ok ? r.json() : { photos: [] }; }).then(function (m) {
     (m.photos || []).forEach(function (p) {

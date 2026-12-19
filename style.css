@@ -210,28 +210,7 @@ ul.list.places li:nth-child(even) > button { margin-left: 1rem; width: calc(100%
 .map-dot.off { fill: none; stroke-dasharray: 3 2; }
 
 /* computers: North America map with the machines drawn on it */
-.map-wrap { position: relative; margin: 0.5rem 0 1rem; }
-.map-na { margin: 0; }
-.na-shadow { fill: var(--under); }
-.na-land { fill: var(--face); stroke: var(--panel); stroke-width: 1; }
-.na-city { position: absolute; transform: translate(-50%, -50%); font-size: 0.8rem; color: var(--ink); pointer-events: none; white-space: nowrap; }
-.na-city i { position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--mark); border: 2px solid var(--panel); box-sizing: border-box; }
-.na-city { padding-left: 10px; transform: none; margin-top: -0.6em; }
-.na-dev { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; font-size: 0.75rem; line-height: 1.1; color: var(--ink); pointer-events: none; }
-.na-dev span { padding: 1px 4px; background: var(--panel); border: 1px solid var(--lo); }
-.na-dev.laptop { animation: na-trip 24s linear infinite; z-index: 2; transform: translate(-50%, -88%); }
-.map-wrap.paused .na-dev.laptop { animation-play-state: paused; }
-/* Ottawa, Toronto, Vancouver (by way of Calgary and Banff), back to Toronto and Ottawa */
-@keyframes na-trip {
-  0%, 4% { left: 78.6%; top: 45.9%; } 14% { left: 75.5%; top: 48.9%; } 20% { left: 75.5%; top: 48.9%; }
-  46% { left: 54%; top: 38%; } 52% { left: 50%; top: 40%; } 66%, 72% { left: 39.1%; top: 39.2%; }
-  92% { left: 75.5%; top: 48.9%; } 100% { left: 78.6%; top: 45.9%; }
-}
-.na-pause { position: absolute; right: 0; top: 0; font: inherit; font-size: 0.8rem; min-height: 44px; padding: 0.2rem 0.7rem; cursor: pointer;
   background: var(--panel); color: var(--ink); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--under); }
-.na-pause[aria-pressed="true"] { background: var(--mark); color: var(--panel); box-shadow: none; }
-@media (prefers-reduced-motion: reduce) { .na-dev.laptop { animation: none; left: 78.6%; top: 45.9%; } .na-pause { display: none; } }
-@media (max-width: 36rem) { .na-dev .machine-gif { width: 32px; height: 32px; } .na-dev { font-size: 0.65rem; } .na-city { font-size: 0; } }
 .machine-gif { width: 64px; height: 64px; image-rendering: pixelated; flex: none; display: block; }
 /* network diagram: hover or focus a machine for its description */
 .net { position: relative; aspect-ratio: 1000 / 600; margin: 1rem 0; }
@@ -250,7 +229,7 @@ ul.list.places li:nth-child(even) > button { margin-left: 1rem; width: calc(100%
 .net-node.w .net-tip { left: 0; transform: none; }
 .net-node.e .net-tip { left: auto; right: 0; transform: none; }
 .net-node:hover .net-tip, .net-node:focus-visible .net-tip { display: block; }
-@media (max-width: 36rem) { .net { aspect-ratio: 1000 / 780; } .net-node .machine-gif { width: 32px; height: 32px; } .net-node { font-size: 0.55rem; } .net-wifi { width: 20px; height: 20px; top: -14px; right: -10px; } }
+@media (max-width: 36rem) { .net-float small { display: none; } .net { aspect-ratio: 1000 / 780; } .net-node .machine-gif { width: 32px; height: 32px; } .net-node { font-size: 0.55rem; } .net-wifi { width: 20px; height: 20px; top: -14px; right: -10px; } }
 
 /* smooth world map: countries are buttons that zoom in */
 .map { width: 100%; height: auto; display: block; margin: 0.5rem 0 1rem; }
