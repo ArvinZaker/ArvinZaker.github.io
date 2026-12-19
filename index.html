@@ -4,19 +4,94 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Arvin Zaker</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
   </head>
   <body>
-    <main>
-      <h1>Hi</h1>
-      <nav aria-label="Sections">
-        <a href="cooking/">Cooking</a>
-      </nav>
-      <nav aria-label="Profiles">
-        <a href="https://ca.linkedin.com/in/arvin-zaker" rel="me">LinkedIn</a>
-        <a href="https://github.com/ArvinZaker" rel="me">GitHub</a>
-        <a href="https://orcid.org/0009-0000-8922-9132" rel="me">ORCID</a>
-      </nav>
-    </main>
+    <div class="window">
+      <p class="titlebar">Arvin Zaker</p>
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" id="t-about" aria-controls="about" aria-selected="true">About</button>
+        <button role="tab" id="t-projects" aria-controls="projects" aria-selected="false">Projects</button>
+        <button role="tab" id="t-fun" aria-controls="fun" aria-selected="false">Fun</button>
+        <button role="tab" id="t-research" aria-controls="research" aria-selected="false">Research</button>
+        <button role="tab" id="t-cv" aria-controls="cv" aria-selected="false">CV</button>
+        <button role="tab" id="t-contact" aria-controls="contact" aria-selected="false">Contact</button>
+      </div>
+
+      <section class="panel" id="about" role="tabpanel" aria-labelledby="t-about">
+        <h1 class="cursor">Arvin Zaker</h1>
+        <p class="construction">Bio under construction</p>
+        <p class="profiles" style="margin-top:1rem">
+          <a href="https://ca.linkedin.com/in/arvin-zaker" rel="me">LinkedIn</a>
+          <a href="https://github.com/ArvinZaker" rel="me">GitHub</a>
+          <a href="https://orcid.org/0009-0000-8922-9132" rel="me">ORCID</a>
+        </p>
+      </section>
+
+      <section class="panel" id="projects" role="tabpanel" aria-labelledby="t-projects" hidden>
+        <h2>Projects</h2>
+        <ul class="list">
+          <li><span class="off" aria-disabled="true">Doctor's Gambit <small>offline</small></span></li>
+          <li><span class="off" aria-disabled="true">MedLingo <small>offline</small></span></li>
+          <li><span class="off" aria-disabled="true">Flex AI module <small>offline</small></span></li>
+          <li><span class="off" aria-disabled="true">UBC AIMS <small>offline</small></span></li>
+          <li><span class="off" aria-disabled="true">Eyes of BC <small>offline</small></span></li>
+          <li><span class="off" aria-disabled="true">CSEAI <small>offline</small></span></li>
+        </ul>
+      </section>
+
+      <section class="panel" id="fun" role="tabpanel" aria-labelledby="t-fun" hidden>
+        <h2>Fun</h2>
+        <ul class="list">
+          <li><a href="https://arvinzaker.github.io/night_shift_arcade/">Night Shift Arcade <small>hospital night shift games on an old desktop</small></a></li>
+          <li><a href="cooking/">Cooking <small>recipes</small></a></li>
+          <li><a href="https://gifcities.org">GifCities <small>Internet Archive search of old GeoCities GIFs</small></a></li>
+        </ul>
+      </section>
+
+      <section class="panel" id="research" role="tabpanel" aria-labelledby="t-research" hidden>
+        <h2>Research</h2>
+        <p class="construction">Under construction</p>
+      </section>
+
+      <section class="panel" id="cv" role="tabpanel" aria-labelledby="t-cv" hidden>
+        <h2>CV</h2>
+        <p class="construction">Under construction</p>
+      </section>
+
+      <section class="panel" id="contact" role="tabpanel" aria-labelledby="t-contact" hidden>
+        <h2>Contact</h2>
+        <p class="construction">Under construction</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+        function show(id, focus) {
+          tabs.forEach(function (t) {
+            var on = t.getAttribute('aria-controls') === id;
+            t.setAttribute('aria-selected', on);
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+            if (on && focus) t.focus();
+          });
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () {
+            var id = t.getAttribute('aria-controls');
+            show(id); history.replaceState(null, '', '#' + id);
+          });
+          t.addEventListener('keydown', function (e) {
+            var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (!d) return;
+            var n = tabs[(i + d + tabs.length) % tabs.length];
+            show(n.getAttribute('aria-controls'), true);
+          });
+        });
+        var h = location.hash.slice(1);
+        show(document.getElementById(h) && /tabpanel/.test(document.getElementById(h).getAttribute('role')) ? h : 'about');
+      })();
+    </script>
   </body>
 </html>
