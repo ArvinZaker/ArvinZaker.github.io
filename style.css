@@ -277,3 +277,6 @@ button.place:active { transform: translate(8px, 4px); box-shadow: none; }
 .net-node.flow .net-tip { top: 100%; }
 .net-node.flow.e2 .net-tip { left: 0; transform: none; }
 .net-node.flow.w2 .net-tip { left: 0; transform: none; }
+
+.net-lines .tunnel path { fill: none; stroke: #e8731a; stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.net-key i.k-tun { border-top: 3px dotted #e8731a; }
