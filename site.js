@@ -59,6 +59,7 @@
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     function scale() {
       var u = VB[2] / (wmap.clientWidth || W0);
+      var sh = wmap.querySelector('.wm-shadow'); if (sh) sh.setAttribute('transform', 'translate(' + 3 * u + ' ' + 2 * u + ')');
       wmap.querySelectorAll('.wm-city circle').forEach(function (c) { c.setAttribute('r', 5 * u); c.style.strokeWidth = 1.5 * u; });
       wmap.querySelectorAll('.wm-label').forEach(function (t) {
         var c = t.previousElementSibling;
