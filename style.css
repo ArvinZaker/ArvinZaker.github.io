@@ -248,7 +248,7 @@ button.place:active { transform: translate(8px, 4px); box-shadow: none; }
 .dg { display: block; width: 100%; min-width: 30rem; height: auto; margin: 0.5rem 0; }
 .dg-box { fill: color-mix(in srgb, var(--face) 45%, transparent); stroke: var(--lo); stroke-width: 2; }
 .dg-dash { stroke-dasharray: 6 4; fill: color-mix(in srgb, var(--panel) 70%, transparent); }
-.dg-svc { fill: color-mix(in srgb, var(--panel) 60%, transparent); }
+.dg-svcname { fill: var(--ink); font-size: 13px; font-family: inherit; }
 .dg-label { fill: var(--ink); font-size: 13px; font-weight: bold; font-family: inherit; }
 .dg-name { fill: var(--ink); font-size: 13px; font-family: inherit; text-anchor: middle; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
 .dg-wire, .dg-ts, .dg-tun { fill: none; stroke-linejoin: miter; }
