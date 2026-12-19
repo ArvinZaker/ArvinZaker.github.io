@@ -11,25 +11,11 @@
       if (on && focus) t.focus();
     });
   }
-  var subs = Array.prototype.slice.call(document.querySelectorAll('.subtabs [role=tab]'));
-  function showSub(id) {
-    subs.forEach(function (t) {
-      var on = t.getAttribute('aria-controls') === id;
-      t.setAttribute('aria-selected', on);
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-  }
-  subs.forEach(function (t) {
-    t.addEventListener('click', function () { showSub(t.getAttribute('aria-controls')); });
-  });
-  function subOf(el) { while (el && el.classList && !el.classList.contains('sub')) el = el.parentNode; return el && el.id; }
   function panelOf(el) { while (el && el.getAttribute && el.getAttribute('role') !== 'tabpanel') el = el.parentNode; return el && el.id; }
   function fromHash(scroll) {
     var el = document.getElementById(location.hash.slice(1));
     var id = el && panelOf(el);
     show(id || 'about');
-    var sid = el && subOf(el);
-    if (sid) showSub(sid);
     if (el && el.tagName === 'DETAILS') el.open = true;
     if (id && scroll && el.id !== id) el.scrollIntoView();
   }
@@ -116,10 +102,8 @@
     });
     reset.addEventListener('click', function () { zoom(null); });
     var lv = document.querySelector('.map-lived');
-    if (lv) lv.addEventListener('click', function () {
-      var on = lv.getAttribute('aria-pressed') !== 'true';
-      lv.setAttribute('aria-pressed', on);
-      wmap.querySelectorAll('.wm-lived').forEach(function (g) { g.classList.toggle('off', !on); });
+    if (lv) lv.addEventListener('change', function () {
+      wmap.querySelectorAll('.wm-lived').forEach(function (g) { g.classList.toggle('off', !lv.checked); });
     });
     window.addEventListener('resize', scale);
     scale();
