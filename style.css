@@ -284,3 +284,12 @@ button.place:active { transform: translate(8px, 4px); box-shadow: none; }
 .wm-lived.off { opacity: 0; pointer-events: none; }
 .lived-h { margin: 0.75rem 0 0.4rem; }
 @media (prefers-reduced-motion: reduce) { .wm-lived { transition: none; } }
+.subtabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1rem; }
+.subtabs [role=tab] { font: inherit; font-size: 0.9rem; min-height: 44px; padding: 0 1rem; cursor: pointer; color: var(--ink); background: transparent; border: 2px solid var(--lo); border-radius: 999px; }
+.subtabs [role=tab][aria-selected="true"] { background: var(--ink); color: var(--panel); }
+.subtabs [role=tab]:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.sub[hidden] { display: none; }
+.net-apps { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 0.2rem 0.6rem; padding: 1rem 0.3rem 0.2rem; z-index: 2; overflow: visible; }
+.net-apps .machine-gif { width: 32px; height: 32px; }
+.net-apps .net-node.flow { cursor: help; }
+.net-apps .net-tip { z-index: 8; }

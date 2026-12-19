@@ -1,6 +1,6 @@
 (function () {
   var root = document.documentElement;
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs > [role=tab]'));
 
   function show(id, focus) {
     tabs.forEach(function (t) {
@@ -11,11 +11,25 @@
       if (on && focus) t.focus();
     });
   }
+  var subs = Array.prototype.slice.call(document.querySelectorAll('.subtabs [role=tab]'));
+  function showSub(id) {
+    subs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  subs.forEach(function (t) {
+    t.addEventListener('click', function () { showSub(t.getAttribute('aria-controls')); });
+  });
+  function subOf(el) { while (el && el.classList && !el.classList.contains('sub')) el = el.parentNode; return el && el.id; }
   function panelOf(el) { while (el && el.getAttribute && el.getAttribute('role') !== 'tabpanel') el = el.parentNode; return el && el.id; }
   function fromHash(scroll) {
     var el = document.getElementById(location.hash.slice(1));
     var id = el && panelOf(el);
     show(id || 'about');
+    var sid = el && subOf(el);
+    if (sid) showSub(sid);
     if (el && el.tagName === 'DETAILS') el.open = true;
     if (id && scroll && el.id !== id) el.scrollIntoView();
   }

@@ -17,8 +17,9 @@
       <div class="tabs" role="tablist" aria-label="Sections">
         <button role="tab" id="t-about" aria-controls="about" aria-selected="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>About</button>
         <button role="tab" id="t-research" aria-controls="research" aria-selected="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flask-conical"/></svg>Research</button>
-        <button role="tab" id="t-projects" aria-controls="projects" aria-selected="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-code-xml"/></svg>Projects</button>
+        <button role="tab" id="t-initiatives" aria-controls="initiatives" aria-selected="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-code-xml"/></svg>Initiatives</button>
         <button role="tab" id="t-hobbies" aria-controls="hobbies" aria-selected="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>Hobbies</button>
+        <button role="tab" id="t-travel" aria-controls="travel" aria-selected="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plane"/></svg>Travel</button>
         <button role="tab" id="t-finds" aria-controls="finds" aria-selected="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>Finds</button>
         <button role="tab" id="t-contact" aria-controls="contact" aria-selected="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Contact</button>
       </div>
@@ -37,10 +38,11 @@
         <p class="construction">Under construction</p>
       </section>
 
-      <section class="panel" id="projects" role="tabpanel" aria-labelledby="t-projects" hidden>
-        <h2>Projects</h2>
+      <section class="panel" id="initiatives" role="tabpanel" aria-labelledby="t-initiatives" hidden>
+        <h2>Initiatives</h2>
         <ul class="list">
           <li><a class="with-icon" href="https://arvinzaker.github.io/night_shift_arcade/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gamepad-2"/></svg><span>Night Shift Arcade <small>hospital night shift games on an old desktop</small></span></a></li>
+          <li><a class="with-icon" href="https://arvinzaker.github.io/doctors_gambit/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-crown"/></svg><span>Doctor's Gambit <small>a chess community for everyone in healthcare</small></span></a></li>
         </ul>
         <p class="construction">More coming</p>
         <p class="credits">Credits: icons from <a href="https://lucide.dev">Lucide</a> (ISC licence).</p>
@@ -48,6 +50,12 @@
 
       <section class="panel" id="hobbies" role="tabpanel" aria-labelledby="t-hobbies" hidden>
         <h2>Hobbies</h2>
+        <div class="subtabs" role="tablist" aria-label="Hobbies">
+          <button type="button" role="tab" id="s-food" aria-controls="food" aria-selected="true">Food</button>
+          <button type="button" role="tab" id="s-computer-sub" aria-controls="computer-sub" aria-selected="false">Computers</button>
+          <button type="button" role="tab" id="s-photos" aria-controls="photos" aria-selected="false">Photos</button>
+        </div>
+        <div class="sub" id="food">
         <section class="hobby" id="cooking">
           <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chef-hat"/></svg>Cooking</h3>
                 <div class="cards">
@@ -358,8 +366,61 @@
           <p class="construction">Under construction</p>
           <div class="photos" data-photos="coffee"></div>
         </section>
-        <section class="hobby" id="travel">
-          <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plane"/></svg>Travel and city exploration</h3>
+        <section class="hobby" id="coffee">
+          <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Coffee</h3>
+          <p class="construction">Under construction</p>
+          <div class="photos" data-photos="coffee"></div>
+        </section>
+        </div>
+        <div class="sub" id="computer-sub" hidden>
+        <section class="hobby" id="computers">
+          <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-server"/></svg>My setup</h3>
+          <div class="net-scroll">
+          <div class="net" role="group" aria-label="How my setup connects. In Toronto the old PC and the server are on a home router that reaches the public internet. In Vancouver the modern PC is on another router. The phone and laptop are wireless and travel with me. The server runs Immich, Jellyfin, Bitwarden, PicoShare and Vikunja, which connect out to Cloudflare and then the internet. Tailscale joins all of them. Fir and Trillium, the Compute Canada clusters, are reached over the internet, and UBC Sockeye only through the UBC VPN.">
+            <div class="net-box" style="left:1%;top:2%;width:37%;height:26%" aria-hidden="true"><small class="tl">Borrowed · Alliance</small></div>
+            <div class="net-box" style="left:76%;top:2%;width:23%;height:26%" aria-hidden="true"><small class="br">Borrowed · UBC</small></div>
+            <div class="net-box net-apps" style="left:14%;top:60%;width:22%;height:17%"><small class="tl">Services</small><button type="button" class="net-node flow w2" aria-label="Immich" aria-describedby="tip-immich"><img class="machine-gif" src="img/computers/immich.gif" alt="" width="32" height="32"><span class="net-tip" role="tooltip" id="tip-immich"><strong>Immich.</strong> Keeps my photos safe and mine.</span></button><button type="button" class="net-node flow w2" aria-label="Jellyfin" aria-describedby="tip-jellyfin"><img class="machine-gif" src="img/computers/jellyfin.gif" alt="" width="32" height="32"><span class="net-tip" role="tooltip" id="tip-jellyfin"><strong>Jellyfin.</strong> My own movie night, no subscriptions.</span></button><button type="button" class="net-node flow" aria-label="Bitwarden" aria-describedby="tip-bitwarden"><img class="machine-gif" src="img/computers/bitwarden.gif" alt="" width="32" height="32"><span class="net-tip" role="tooltip" id="tip-bitwarden"><strong>Bitwarden.</strong> Remembers every password so I do not have to.</span></button><button type="button" class="net-node flow" aria-label="PicoShare" aria-describedby="tip-picoshare"><img class="machine-gif" src="img/computers/picoshare.gif" alt="" width="32" height="32"><span class="net-tip" role="tooltip" id="tip-picoshare"><strong>PicoShare.</strong> Sends big files to friends with one link.</span></button><button type="button" class="net-node flow e" aria-label="Vikunja" aria-describedby="tip-vikunja"><img class="machine-gif" src="img/computers/vikunja.gif" alt="" width="32" height="32"><span class="net-tip" role="tooltip" id="tip-vikunja"><strong>Vikunja.</strong> Keeps my tasks in order.</span></button></div>
+            <div class="net-box" style="left:1%;top:31%;width:36%;height:49%" aria-hidden="true"><small class="bl">Toronto</small></div>
+            <div class="net-box" style="left:62%;top:38%;width:37%;height:27%" aria-hidden="true"><small class="br">Vancouver</small></div>
+            <span class="net-pill" style="left:43%;top:15%">ssh</span>
+            <span class="net-pill" style="left:60%;top:15%">ssh</span>
+            <div class="net-float" aria-hidden="true"><small>with me</small></div>
+            <svg class="net-lines" viewBox="0 0 1000 860" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <g class="wire"><path d="M70 344L280 395.6M70 578L280 395.6M280 395.6L520 129M520 129L720 430M720 430L900 430M380 129L520 129M520 129L680 129M680 129L880 129"/></g>
+              <g class="tunnel"><path d="M95 578L135 578M360 570L520 284L520 129"/></g>
+              <g class="vpn"><path d="M500 653.6L70 344M500 653.6L70 578M500 653.6L900 430M500 653.6L440 808.4M500 653.6L640 808.4"/></g>
+            </svg>
+            <button type="button" class="net-node w" style="left:9%;top:15%" aria-describedby="tip-fir"><img class="machine-gif" src="img/computers/cluster.gif" alt="" width="64" height="64"><span class="net-name">Fir</span><span class="net-tip" role="tooltip" id="tip-fir">A Compute Canada cluster.</span></button>
+            <button type="button" class="net-node w" style="left:27%;top:15%" aria-describedby="tip-tril"><img class="machine-gif" src="img/computers/cluster.gif" alt="" width="64" height="64"><span class="net-name">Trillium</span><span class="net-tip" role="tooltip" id="tip-tril">A Compute Canada cluster.</span></button>
+            <div class="net-node  still" style="left:52%;top:15%"><img class="machine-gif" src="img/computers/internet.gif" alt="" width="64" height="64"><span class="net-name">Internet</span></div>
+            <div class="net-node  still" style="left:68%;top:15%"><img class="machine-gif" src="img/computers/lock.gif" alt="" width="64" height="64"><span class="net-name">UBC VPN</span></div>
+            <button type="button" class="net-node e" style="left:88%;top:15%" aria-describedby="tip-sockeye"><img class="machine-gif" src="img/computers/cluster.gif" alt="" width="64" height="64"><span class="net-name">Sockeye</span><span class="net-tip" role="tooltip" id="tip-sockeye">UBC Sockeye. Only reachable through the UBC VPN.</span></button>
+            <button type="button" class="net-node" style="left:52%;top:33%" aria-describedby="tip-cloudflare"><img class="machine-gif" src="img/computers/cloudflare.gif" alt="" width="64" height="64"><span class="net-name">Cloudflare</span><span class="net-tip" role="tooltip" id="tip-cloudflare">The locked front door to what I host. My server's services connect to it, it connects to the internet, and only people I let in get through.</span></button>
+            <button type="button" class="net-node w" style="left:7%;top:40%" aria-describedby="tip-oldpc"><img class="machine-gif" src="img/computers/old-pc.gif" alt="" width="64" height="64"><span class="net-name">Old PC</span><span class="net-tip" role="tooltip" id="tip-oldpc">The family computer. Compute power: ?</span></button>
+            <button type="button" class="net-node w" style="left:7%;top:67%" aria-describedby="tip-server"><img class="machine-gif" src="img/computers/server-rack.gif" alt="" width="64" height="64"><span class="net-name">Server</span><span class="net-tip" role="tooltip" id="tip-server">Compute power: ?</span></button>
+            <div class="net-node  still" style="left:28%;top:46%"><img class="machine-gif" src="img/computers/router.gif" alt="" width="64" height="64"><span class="net-name">Router</span></div>
+            <div class="net-node  still" style="left:72%;top:50%"><img class="machine-gif" src="img/computers/router.gif" alt="" width="64" height="64"><span class="net-name">Router</span></div>
+            <button type="button" class="net-node e" style="left:90%;top:50%" aria-describedby="tip-modern"><img class="machine-gif" src="img/computers/modern-pc.gif" alt="" width="64" height="64"><span class="net-name">Modern PC</span><span class="net-tip" role="tooltip" id="tip-modern">About 21.5 TFLOPS.</span></button>
+            <button type="button" class="net-node " style="left:50%;top:76%" aria-describedby="tip-vpn"><img class="machine-gif" src="img/computers/tailscale.gif" alt="" width="64" height="64"><span class="net-name">Tailscale</span><span class="net-tip" role="tooltip" id="tip-vpn">One private network for all my devices.</span></button>
+            <button type="button" class="net-node " style="left:44%;top:94%" aria-describedby="tip-phone"><img class="net-wifi" src="img/computers/wifi.gif" alt="" width="64" height="64"><img class="machine-gif" src="img/computers/phone.gif" alt="" width="64" height="64"><span class="net-name">Phone</span><span class="net-tip" role="tooltip" id="tip-phone">Compute power: ?</span></button>
+            <button type="button" class="net-node " style="left:64%;top:94%" aria-describedby="tip-laptop"><img class="net-wifi" src="img/computers/wifi.gif" alt="" width="64" height="64"><img class="machine-gif" src="img/computers/laptop.gif" alt="" width="64" height="64"><span class="net-name">Laptop</span><span class="net-tip" role="tooltip" id="tip-laptop">Compute power: ?</span></button>
+          </div>
+          </div>
+          <p class="net-key"><span><i class="k-wire"></i> cable</span><span><i class="k-vpn"></i> Tailscale</span><span><i class="k-tun"></i> tunnel from my server's services out to Cloudflare</span><span><b>ssh</b> how I log in to the supercomputers</span></p>
+          <div class="photos" data-photos="computers"></div>
+        </section>
+        </div>
+        <div class="sub" id="photos" hidden>
+        <section class="hobby" id="nature">
+          <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sun-moon"/></svg>Photos</h3>
+          <p class="construction">Under construction</p>
+          <div class="photos" data-photos="nature"></div>
+        </section>
+        </div>
+      </section>
+
+      <section class="panel" id="travel" role="tabpanel" aria-labelledby="t-travel" hidden>
+        <h2>Travel</h2>
           <div class="map-tools"><button class="map-lived" type="button" aria-pressed="true">Where I have lived</button><button class="map-reset" type="button" aria-pressed="true">World view</button></div>
           <svg class="map wm map-world" viewBox="0 0 1000 394" role="group" aria-label="World map. Choose a highlighted country to zoom in." focusable="false"><g class="wm-shadow" transform="translate(2 1.5)"><use href="#wm-other"/><use href="#c-iran"/><use href="#c-uk"/><use href="#c-tanzania"/><use href="#c-uae"/><use href="#c-italy"/><use href="#c-austria"/><use href="#c-canada"/><use href="#c-usa"/><use href="#c-germany"/></g><use class="wm-land" href="#wm-other"/><g class="wm-hit" data-zoom="iran" tabindex="0" role="button" aria-label="Zoom to Iran"><use class="wm-c hl" href="#c-iran"/></g><g class="wm-hit" data-zoom="uk" tabindex="0" role="button" aria-label="Zoom to United Kingdom"><use class="wm-c hl" href="#c-uk"/></g><g class="wm-hit" data-zoom="tanzania" tabindex="0" role="button" aria-label="Zoom to Tanzania"><use class="wm-c hl" href="#c-tanzania"/></g><g class="wm-hit" data-zoom="uae" tabindex="0" role="button" aria-label="Zoom to United Arab Emirates"><use class="wm-c hl" href="#c-uae"/></g><g class="wm-hit" data-zoom="italy" tabindex="0" role="button" aria-label="Zoom to Italy"><use class="wm-c hl" href="#c-italy"/></g><g class="wm-hit" data-zoom="austria" tabindex="0" role="button" aria-label="Zoom to Austria"><use class="wm-c hl" href="#c-austria"/></g><g class="wm-hit" data-zoom="canada" tabindex="0" role="button" aria-label="Zoom to Canada"><use class="wm-c hl" href="#c-canada"/></g><g class="wm-hit" data-zoom="usa" tabindex="0" role="button" aria-label="Zoom to United States"><use class="wm-c hl" href="#c-usa"/></g><g class="wm-hit" data-zoom="germany" tabindex="0" role="button" aria-label="Zoom to Germany"><use class="wm-c hl" href="#c-germany"/></g><g class="wm-hit" data-zoom="lebanon" tabindex="0" role="button" aria-label="Zoom to Lebanon"><use class="wm-c hl" href="#c-lebanon"/></g><g class="wm-hit" data-zoom="syria" tabindex="0" role="button" aria-label="Zoom to Syria"><use class="wm-c hl" href="#c-syria"/></g><g class="wm-city" data-country="iran"><circle class="map-dot" cx="643.5" cy="142.6" r="4"/><text class="wm-label" x="643.5" y="142.6">Isfahan</text></g><g class="wm-city" data-country="iran"><circle class="map-dot" cx="646.1" cy="151.1" r="4"/><text class="wm-label" x="646.1" y="151.1">Shiraz</text></g><g class="wm-city" data-country="iran" data-side="l"><circle class="map-dot" cx="641.3" cy="137.1" r="4"/><text class="wm-label" x="641.3" y="137.1">Qom</text></g><g class="wm-city" data-country="iran"><circle class="map-dot" cx="665.6" cy="132.5" r="4"/><text class="wm-label" x="665.6" y="132.5">Mashhad</text></g><g class="wm-city" data-country="iran"><circle class="map-dot" cx="642.8" cy="131.5" r="4"/><text class="wm-label" x="642.8" y="131.5">Chalus</text></g><g class="wm-city" data-country="iran" data-side="l"><circle class="map-dot" cx="640.7" cy="130.8" r="4"/><text class="wm-label" x="640.7" y="130.8">Ramsar</text></g><g class="wm-city" data-country="iran"><circle class="map-dot" cx="649.9" cy="159.6" r="4"/><text class="wm-label" x="649.9" y="159.6">Kish</text></g><g class="wm-city" data-country="iran"><circle class="map-dot" cx="668.4" cy="163.1" r="4"/><text class="wm-label" x="668.4" y="163.1">Chabahar</text></g><g class="wm-city" data-country="uk"><circle class="map-dot" cx="499.6" cy="90.3" r="4"/><text class="wm-label" x="499.6" y="90.3">London</text></g><g class="wm-city" data-country="uk"><circle class="map-dot" cx="493.8" cy="84.8" r="4"/><text class="wm-label" x="493.8" y="84.8">Manchester</text></g><g class="wm-city" data-country="uk"><circle class="map-dot" cx="486.3" cy="78.5" r="4"/><text class="wm-label" x="486.3" y="78.5">Millport</text></g><g class="wm-city" data-country="uk" data-side="l"><circle class="map-dot" cx="491.2" cy="90.3" r="4"/><text class="wm-label" x="491.2" y="90.3">Cardiff</text></g><g class="wm-city" data-country="uk" data-side="l"><circle class="map-dot" cx="490.8" cy="87.5" r="4"/><text class="wm-label" x="490.8" y="87.5">Newtown</text></g><g class="wm-city" data-country="uk"><circle class="map-dot" cx="491.2" cy="87.1" r="4"/><text class="wm-label" x="491.2" y="87.1">Welshpool</text></g><g class="wm-city" data-country="usa"><circle class="map-dot" cx="171.6" cy="138.8" r="4"/><text class="wm-label" x="171.6" y="138.8">Los Angeles</text></g><g class="wm-city" data-country="usa"><circle class="map-dot" cx="174.6" cy="142.4" r="4"/><text class="wm-label" x="174.6" y="142.4">San Diego</text></g><g class="wm-city" data-country="usa"><circle class="map-dot" cx="294.4" cy="120.2" r="4"/><text class="wm-label" x="294.4" y="120.2">New York City</text></g><g class="wm-city" data-country="usa"><circle class="map-dot" cx="269.3" cy="115.8" r="4"/><text class="wm-label" x="269.3" y="115.8">Detroit</text></g><g class="wm-city" data-country="usa"><circle class="map-dot" cx="256.6" cy="117.0" r="4"/><text class="wm-label" x="256.6" y="117.0">Chicago</text></g><g class="wm-city" data-country="canada canada-west"><circle class="map-dot" cx="157.3" cy="98.8" r="4"/><text class="wm-label" x="157.3" y="98.8">Victoria</text></g><g class="wm-city" data-country="canada canada-west"><circle class="map-dot" cx="183.1" cy="91.5" r="4"/><text class="wm-label" x="183.1" y="91.5">Calgary</text></g><g class="wm-city" data-country="canada canada-east"><circle class="map-dot" cx="295.6" cy="106.9" r="4"/><text class="wm-label" x="295.6" y="106.9">Montreal</text></g><g class="wm-city" data-country="canada-west" data-side="l"><circle class="map-dot" cx="155.7" cy="96.8" r="4"/><text class="wm-label" x="155.7" y="96.8">Nanaimo</text></g><g class="wm-city" data-country="canada-west" data-side="l"><circle class="map-dot" cx="158.5" cy="94.1" r="4"/><text class="wm-label" x="158.5" y="94.1">Whistler</text></g><g class="wm-city" data-country="canada-west"><circle class="map-dot" cx="162.7" cy="96.2" r="4"/><text class="wm-label" x="162.7" y="96.2">Hope</text></g><g class="wm-city" data-country="canada-west" data-side="l"><circle class="map-dot" cx="161.3" cy="92.5" r="4"/><text class="wm-label" x="161.3" y="92.5">Lillooet</text></g><g class="wm-city" data-country="canada-west" data-side="a"><circle class="map-dot" cx="165.8" cy="92.6" r="4"/><text class="wm-label" x="165.8" y="92.6">Kamloops</text></g><g class="wm-city" data-country="canada-west" data-side="b"><circle class="map-dot" cx="171.7" cy="91.7" r="4"/><text class="wm-label" x="171.7" y="91.7">Revelstoke</text></g><g class="wm-city" data-country="canada-west" data-side="a"><circle class="map-dot" cx="179.0" cy="91.2" r="4"/><text class="wm-label" x="179.0" y="91.2">Banff</text></g><g class="wm-city" data-country="canada-west" data-side="b"><circle class="map-dot" cx="179.6" cy="91.4" r="4"/><text class="wm-label" x="179.6" y="91.4">Canmore</text></g><g class="wm-city" data-country="canada-east"><circle class="map-dot" cx="279.7" cy="108.2" r="4"/><text class="wm-label" x="279.7" y="108.2">Bracebridge</text></g><g class="wm-city" data-country="canada-east" data-side="l"><circle class="map-dot" cx="278.6" cy="110.0" r="4"/><text class="wm-label" x="278.6" y="110.0">Barrie</text></g><g class="wm-city" data-country="canada-east"><circle class="map-dot" cx="287.5" cy="110.5" r="4"/><text class="wm-label" x="287.5" y="110.5">Kingston</text></g><g class="wm-city" data-country="italy"><circle class="map-dot" cx="534.7" cy="116.9" r="4"/><text class="wm-label" x="534.7" y="116.9">Rome</text></g><g class="wm-city" data-country="italy" data-side="l"><circle class="map-dot" cx="531.3" cy="111.8" r="4"/><text class="wm-label" x="531.3" y="111.8">Florence</text></g><g class="wm-city" data-country="italy"><circle class="map-dot" cx="534.2" cy="107.1" r="4"/><text class="wm-label" x="534.2" y="107.1">Venice</text></g><g class="wm-city" data-country="italy" data-side="l"><circle class="map-dot" cx="525.5" cy="107.1" r="4"/><text class="wm-label" x="525.5" y="107.1">Milan</text></g><g class="wm-city" data-country="austria"><circle class="map-dot" cx="545.5" cy="99.4" r="4"/><text class="wm-label" x="545.5" y="99.4">Vienna</text></g><g class="wm-city" data-country="germany"><circle class="map-dot" cx="524.1" cy="94.1" r="4"/><text class="wm-label" x="524.1" y="94.1">Frankfurt</text></g><g class="wm-city" data-country="syria"><circle class="map-dot" cx="600.8" cy="140.2" r="4"/><text class="wm-label" x="600.8" y="140.2">Damascus</text></g><g class="wm-city" data-country="uae"><circle class="map-dot" cx="653.5" cy="163.3" r="4"/><text class="wm-label" x="653.5" y="163.3">Dubai</text></g><g class="wm-lived" data-side="r"><circle class="map-dot lived-dot" cx="642.8" cy="134.2" r="4"/><text class="wm-label" x="642.8" y="134.2">Tehran</text></g><g class="wm-lived" data-side="l"><circle class="map-dot lived-dot" cx="628.5" cy="132.6" r="4"/><text class="wm-label" x="628.5" y="132.6">Saghez</text></g><g class="wm-lived" data-side="l"><circle class="map-dot lived-dot" cx="491.2" cy="90.3" r="4"/><text class="wm-label" x="491.2" y="90.3">Cardiff</text></g><g class="wm-lived" data-side="l"><circle class="map-dot lived-dot" cx="279.5" cy="112.1" r="4"/><text class="wm-label" x="279.5" y="112.1">Toronto</text></g><g class="wm-lived" data-side="a"><circle class="map-dot lived-dot" cx="289.7" cy="107.2" r="4"/><text class="wm-label" x="289.7" y="107.2">Ottawa</text></g><g class="wm-lived" data-side="l"><circle class="map-dot lived-dot" cx="158.0" cy="96.4" r="4"/><text class="wm-label" x="158.0" y="96.4">Vancouver</text></g></svg>
           <h4 class="lived-h">Where I have lived, in order</h4>
@@ -381,61 +442,6 @@
             </ul>
           <div class="photos" data-photos="travel"></div>
           <div class="photos" data-photos="city"></div>
-        </section>
-        <section class="hobby" id="chess">
-          <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-crown"/></svg>Chess</h3>
-          <ul class="list">
-            <li><a class="with-icon" href="https://arvinzaker.github.io/doctors_gambit/"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-crown"/></svg><span>Doctor's Gambit <small>a chess community for everyone in healthcare</small></span></a></li>
-          </ul>
-          <div class="photos" data-photos="chess"></div>
-        </section>
-        <section class="hobby" id="computers">
-          <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-server"/></svg>My setup</h3>
-          <div class="net-scroll">
-          <div class="net" role="group" aria-label="How my setup connects. In Toronto the old PC and the server are on a home router that reaches the public internet. In Vancouver the modern PC is on another router. The phone and laptop are wireless and travel with me. Tailscale joins all of them. Fir and Trillium, the Compute Canada clusters, are reached over the internet, and UBC Sockeye only through the UBC VPN.">
-            <div class="net-box" style="left:1%;top:2%;width:37%;height:26%" aria-hidden="true"><small class="tl">Borrowed · Alliance</small></div>
-            <div class="net-box" style="left:76%;top:2%;width:23%;height:26%" aria-hidden="true"><small class="br">Borrowed · UBC</small></div>
-            <div class="net-box" style="left:1%;top:31%;width:36%;height:42%" aria-hidden="true"><small class="bl">Toronto</small></div>
-            <div class="net-box" style="left:62%;top:38%;width:37%;height:27%" aria-hidden="true"><small class="br">Vancouver</small></div>
-            <span class="net-pill" style="left:43%;top:15%">ssh</span>
-            <span class="net-pill" style="left:60%;top:15%">ssh</span>
-            <div class="net-float" aria-hidden="true"><small>with me</small></div>
-            <svg class="net-lines" viewBox="0 0 1000 860" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <g class="wire"><path d="M70 344L280 395.6M70 516L280 395.6M280 395.6L520 129M520 129L720 430M720 430L900 430M380 129L520 129M520 129L680 129M680 129L880 129"/></g>
-              <g class="tunnel"><path d="M70 516L280 395.6L520 129L520 284"/></g>
-              <g class="vpn"><path d="M500 653.6L70 344M500 653.6L70 516M500 653.6L900 430M500 653.6L440 808.4M500 653.6L640 808.4"/></g>
-            </svg>
-            <button type="button" class="net-node w" style="left:9%;top:15%" aria-describedby="tip-fir"><img class="machine-gif" src="img/computers/cluster.gif" alt="" width="64" height="64"><span class="net-name">Fir</span><span class="net-tip" role="tooltip" id="tip-fir">A Compute Canada cluster.</span></button>
-            <button type="button" class="net-node w" style="left:27%;top:15%" aria-describedby="tip-tril"><img class="machine-gif" src="img/computers/cluster.gif" alt="" width="64" height="64"><span class="net-name">Trillium</span><span class="net-tip" role="tooltip" id="tip-tril">A Compute Canada cluster.</span></button>
-            <div class="net-node  still" style="left:52%;top:15%"><img class="machine-gif" src="img/computers/internet.gif" alt="" width="64" height="64"><span class="net-name">Internet</span></div>
-            <div class="net-node  still" style="left:68%;top:15%"><img class="machine-gif" src="img/computers/lock.gif" alt="" width="64" height="64"><span class="net-name">UBC VPN</span></div>
-            <button type="button" class="net-node e" style="left:88%;top:15%" aria-describedby="tip-sockeye"><img class="machine-gif" src="img/computers/cluster.gif" alt="" width="64" height="64"><span class="net-name">Sockeye</span><span class="net-tip" role="tooltip" id="tip-sockeye">UBC Sockeye. Only reachable through the UBC VPN.</span></button>
-            <button type="button" class="net-node" style="left:52%;top:33%" aria-describedby="tip-cloudflare"><img class="machine-gif" src="img/computers/cloudflare.gif" alt="" width="64" height="64"><span class="net-name">Cloudflare</span><span class="net-tip" role="tooltip" id="tip-cloudflare">The locked front door to what I host. My server calls out to it through the tunnel, and only people I let in get through.</span></button>
-            <button type="button" class="net-node w" style="left:7%;top:40%" aria-describedby="tip-oldpc"><img class="machine-gif" src="img/computers/old-pc.gif" alt="" width="64" height="64"><span class="net-name">Old PC</span><span class="net-tip" role="tooltip" id="tip-oldpc">The family computer. Compute power: ?</span></button>
-            <button type="button" class="net-node w" style="left:7%;top:60%" aria-describedby="tip-server"><img class="machine-gif" src="img/computers/server-rack.gif" alt="" width="64" height="64"><span class="net-name">Server</span><span class="net-tip" role="tooltip" id="tip-server">Compute power: ?</span></button>
-            <div class="net-node  still" style="left:28%;top:46%"><img class="machine-gif" src="img/computers/router.gif" alt="" width="64" height="64"><span class="net-name">Router</span></div>
-            <div class="net-node  still" style="left:72%;top:50%"><img class="machine-gif" src="img/computers/router.gif" alt="" width="64" height="64"><span class="net-name">Router</span></div>
-            <button type="button" class="net-node e" style="left:90%;top:50%" aria-describedby="tip-modern"><img class="machine-gif" src="img/computers/modern-pc.gif" alt="" width="64" height="64"><span class="net-name">Modern PC</span><span class="net-tip" role="tooltip" id="tip-modern">About 21.5 TFLOPS.</span></button>
-            <button type="button" class="net-node " style="left:50%;top:76%" aria-describedby="tip-vpn"><img class="machine-gif" src="img/computers/tailscale.gif" alt="" width="64" height="64"><span class="net-name">Tailscale</span><span class="net-tip" role="tooltip" id="tip-vpn">One private network for all my devices.</span></button>
-            <button type="button" class="net-node " style="left:44%;top:94%" aria-describedby="tip-phone"><img class="net-wifi" src="img/computers/wifi.gif" alt="" width="64" height="64"><img class="machine-gif" src="img/computers/phone.gif" alt="" width="64" height="64"><span class="net-name">Phone</span><span class="net-tip" role="tooltip" id="tip-phone">Compute power: ?</span></button>
-            <button type="button" class="net-node " style="left:64%;top:94%" aria-describedby="tip-laptop"><img class="net-wifi" src="img/computers/wifi.gif" alt="" width="64" height="64"><img class="machine-gif" src="img/computers/laptop.gif" alt="" width="64" height="64"><span class="net-name">Laptop</span><span class="net-tip" role="tooltip" id="tip-laptop">Compute power: ?</span></button>
-          </div>
-          </div>
-          <p class="net-key"><span><i class="k-wire"></i> cable</span><span><i class="k-vpn"></i> Tailscale</span><span><i class="k-tun"></i> tunnel from my server to Cloudflare</span><span><b>ssh</b> how I log in to the supercomputers</span></p>
-          <h4 class="selfhost-h">What I host for myself</h4>
-          <div class="net-scroll">
-            <div class="strip" role="group" aria-label="These services run on the Toronto server in the diagram above. They reach the internet only through the Cloudflare Tunnel that server opens, shown in the diagram.">
-              <div class="strip-box"><small>On the server above</small>
-                <button type="button" class="net-node flow w2" aria-describedby="tip-immich"><img class="machine-gif" src="img/computers/immich.gif" alt="" width="64" height="64"><span class="net-name">Immich</span><span class="net-tip" role="tooltip" id="tip-immich">Keeps my photos safe and mine.</span></button>
-                <button type="button" class="net-node flow " aria-describedby="tip-jellyfin"><img class="machine-gif" src="img/computers/jellyfin.gif" alt="" width="64" height="64"><span class="net-name">Jellyfin</span><span class="net-tip" role="tooltip" id="tip-jellyfin">My own movie night, no subscriptions.</span></button>
-                <button type="button" class="net-node flow " aria-describedby="tip-bitwarden"><img class="machine-gif" src="img/computers/bitwarden.gif" alt="" width="64" height="64"><span class="net-name">Bitwarden</span><span class="net-tip" role="tooltip" id="tip-bitwarden">Remembers every password so I do not have to.</span></button>
-                <button type="button" class="net-node flow " aria-describedby="tip-picoshare"><img class="machine-gif" src="img/computers/picoshare.gif" alt="" width="64" height="64"><span class="net-name">PicoShare</span><span class="net-tip" role="tooltip" id="tip-picoshare">Sends big files to friends with one link.</span></button>
-                <button type="button" class="net-node flow e" aria-describedby="tip-vikunja"><img class="machine-gif" src="img/computers/vikunja.gif" alt="" width="64" height="64"><span class="net-name">Vikunja</span><span class="net-tip" role="tooltip" id="tip-vikunja">Keeps my tasks in order.</span></button>
-              </div>
-            </div>
-          </div>
-          <div class="photos" data-photos="computers"></div>
-        </section>
       </section>
 
       <section class="panel" id="finds" role="tabpanel" aria-labelledby="t-finds" hidden>
@@ -457,6 +463,6 @@
         <p class="credits">Credits: icons from <a href="https://lucide.dev">Lucide</a> (ISC licence).</p>
       </section>
     </div>
-    <script src="site.js?v=17"></script>
+    <script src="site.js?v=18"></script>
   </body>
 </html>
