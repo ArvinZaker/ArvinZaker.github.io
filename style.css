@@ -132,3 +132,11 @@ ul.list a small { color: #f0dcc0; }
   .tabs button, ul.list li > a { transition: transform 60ms steps(2); }
 }
 @media (max-width: 30rem) { ul.list li:nth-child(even) > a { margin-left: 0; } .iso { width: 8rem; } }
+
+/* recipe pages */
+h3 { margin: 1rem 0 0.4rem; font-size: 1rem; color: var(--hi); }
+article { margin-top: 2rem; padding-top: 1rem; border-top: 3px double var(--hi); }
+article h2 { text-transform: none; font-size: 1.4rem; }
+ul.list.index { display: flex; flex-wrap: wrap; gap: 0.7rem 0.9rem; }
+ul.list.index li:nth-child(even) > a { margin-left: 0; }
+ul.list.index li > a { min-height: 44px; display: inline-flex; align-items: center; }
