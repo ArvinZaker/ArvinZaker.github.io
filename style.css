@@ -175,3 +175,18 @@ ul.list li > a.with-icon { display: flex; align-items: center; gap: 0.9rem; }
 .tabs .ico { margin-right: 0.4rem; }
 ul.list li > a.with-icon .ico { width: 1.6rem; height: 1.6rem; }
 .icon-gif { background: #f6ead6; border: 2px solid var(--lo); padding: 2px; }
+
+/* cooking cards: native details, GIF on top, recipe opens in place */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.1rem; padding-right: 8px; }
+details.card { background: var(--face); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  box-shadow: 2px 1px 0 var(--side), 4px 2px 0 var(--side), 6px 3px 0 var(--under), 8px 4px 0 var(--under); }
+details.card summary { display: grid; justify-items: center; gap: 0.3rem; padding: 0.7rem 0.5rem; min-height: 44px; cursor: pointer; text-align: center; list-style: none; }
+details.card summary::-webkit-details-marker { display: none; }
+details.card summary:hover { transform: translate(-2px, -1px); }
+.card-gif { width: 64px; height: 64px; image-rendering: pixelated; }
+.card-title { font-weight: bold; line-height: 1.25; }
+.card-sub { font-size: 0.85rem; }
+details.card[open] { grid-column: 1 / -1; }
+details.card[open] summary { grid-template-columns: auto 1fr auto; justify-items: start; align-items: center; gap: 1rem; text-align: left; border-bottom: 2px solid var(--lo); }
+.card-body { padding: 0.5rem 1.1rem 1.1rem; background: var(--panel); }
+.card-body h5:first-child { margin-top: 0.5rem; }

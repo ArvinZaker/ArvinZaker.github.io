@@ -16,6 +16,7 @@
     var el = document.getElementById(location.hash.slice(1));
     var id = el && panelOf(el);
     show(id || 'about');
+    if (el && el.tagName === 'DETAILS') el.open = true;
     if (id && scroll && el.id !== id) el.scrollIntoView();
   }
   tabs.forEach(function (t, i) {
