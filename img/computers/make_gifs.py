@@ -89,8 +89,21 @@ def wifi(k):
     rect(g, 7, 12, 8, 13, c)
     return g
 
+def cluster(k):
+    g = canvas()
+    for j, y in enumerate((0, 5, 10)):
+        box(g, 0, y, 15, y + 4, (70, 74, 84)); rect(g, 6, y + 2, 14, y + 2, (96, 100, 112))
+        g[y + 2][2] = (80, 220, 110) if (k + j) % 3 else (30, 80, 40)
+        g[y + 2][3] = (240, 170, 60) if (k + j) % 2 else (90, 60, 20)
+    return g
+def lock(k):
+    g = canvas(); gold = (236, 190, 70)
+    rect(g, 4, 1, 11, 7, OL); rect(g, 5, 2, 10, 7, KEY); rect(g, 5, 2, 10, 2, (150, 154, 166)); rect(g, 5, 2, 6, 7, (150, 154, 166)); rect(g, 9, 2, 10, 7, (150, 154, 166))
+    box(g, 2, 7, 13, 15, gold if k % 4 else (255, 224, 120)); rect(g, 7, 10, 8, 12, OL)
+    return g
+
 def ppm(g): return b"P6 16 16 255\n" + bytes(v for r in g for p in r for v in p)
-for name, fn in (("server-rack", rack), ("old-pc", oldpc), ("modern-pc", modern), ("laptop", laptop), ("router", router), ("phone", phone), ("internet", internet), ("tailscale", tailscale), ("wifi", wifi)):
+for name, fn in (("server-rack", rack), ("old-pc", oldpc), ("modern-pc", modern), ("laptop", laptop), ("router", router), ("phone", phone), ("internet", internet), ("tailscale", tailscale), ("wifi", wifi), ("cluster", cluster), ("lock", lock)):
     with tempfile.TemporaryDirectory() as d:
         files = []
         for k in range(4):
