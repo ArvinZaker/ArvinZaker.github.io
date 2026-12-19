@@ -48,6 +48,67 @@
   });
   sync();
 
+  /* world map: choose a country (on the map or in the list) to zoom in */
+  var wmap = document.querySelector('.map-world');
+  if (wmap) {
+    var W0 = 1000, H0 = 394, VB = [0, 0, W0, H0];
+    var lx = function (lon) { return (lon + 180) * W0 / 360; }, ly = function (lat) { return (84 - lat) * W0 / 360; };
+    var BOX = { iran: [44, 25, 63, 40], uk: [-8.5, 49.5, 2.5, 59], usa: [-125, 24, -66, 50], canada: [-132, 41, -52, 62], tanzania: [29, -12, 41, -1],
+      uae: [51, 22, 57, 26.5], italy: [6, 36, 19, 47.5], austria: [9, 46, 17.5, 49.5], germany: [5.5, 47, 15.5, 55.5] };
+    var reset = document.querySelector('.map-reset');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function scale() {
+      var u = VB[2] / (wmap.clientWidth || W0);
+      wmap.querySelectorAll('.wm-city circle').forEach(function (c) { c.setAttribute('r', 5 * u); c.style.strokeWidth = 1.5 * u; });
+      wmap.querySelectorAll('.wm-label').forEach(function (t) {
+        var c = t.previousElementSibling;
+        t.setAttribute('font-size', 13 * u); t.style.strokeWidth = 4 * u;
+        t.setAttribute('x', parseFloat(c.getAttribute('cx')) + 9 * u); t.setAttribute('y', parseFloat(c.getAttribute('cy')) + 4 * u);
+      });
+    }
+    function fit(b) {
+      var x0 = lx(b[0]), x1 = lx(b[2]), y0 = ly(b[3]), y1 = ly(b[1]);
+      var w = (x1 - x0) * 1.2, h = (y1 - y0) * 1.2, a = W0 / H0;
+      if (w / h < a) w = h * a; else h = w / a;
+      return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h];
+    }
+    function go(to, done) {
+      if (reduce) { VB = to.slice(); wmap.setAttribute('viewBox', VB.join(' ')); scale(); if (done) done(); return; }
+      var from = VB.slice(), t0 = null;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var p = reduce ? 1 : Math.min(1, (t - t0) / 450), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        VB = from.map(function (v, i) { return v + (to[i] - v) * e; });
+        wmap.setAttribute('viewBox', VB.join(' ')); scale();
+        if (p < 1) requestAnimationFrame(step); else if (done) done();
+      }
+      requestAnimationFrame(step);
+    }
+    function zoom(k) {
+      var box = k ? fit(BOX[k]) : [0, 0, W0, H0];
+      wmap.querySelectorAll('.wm-city').forEach(function (g) { g.classList.toggle('on', g.getAttribute('data-country') === k); });
+      reset.setAttribute('aria-pressed', !k);
+      document.querySelectorAll('[data-zoom]').forEach(function (e) { if (e.tagName === 'BUTTON' && e.classList.contains('place')) e.setAttribute('aria-pressed', e.getAttribute('data-zoom') === k); });
+      go(box);
+    }
+    document.querySelectorAll('[data-zoom]').forEach(function (e) {
+      e.addEventListener('click', function () { zoom(e.getAttribute('data-zoom')); wmap.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); });
+      e.addEventListener('keydown', function (ev) { if (e.tagName !== 'BUTTON' && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); zoom(e.getAttribute('data-zoom')); } });
+    });
+    reset.addEventListener('click', function () { zoom(null); });
+    window.addEventListener('resize', scale);
+    scale();
+  }
+
+  /* computers: city buttons on the map show that city's machines */
+  var cityBtns = Array.prototype.slice.call(document.querySelectorAll('.city-btn'));
+  cityBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      cityBtns.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      document.querySelectorAll('ul.machines[data-city]').forEach(function (l) { l.hidden = l.getAttribute('data-city') !== b.getAttribute('data-city'); });
+    });
+  });
+
   /* photo slots: photos/manifest.json lists each photo and where it goes */
   fetch('photos/manifest.json').then(function (r) { return r.ok ? r.json() : { photos: [] }; }).then(function (m) {
     (m.photos || []).forEach(function (p) {
