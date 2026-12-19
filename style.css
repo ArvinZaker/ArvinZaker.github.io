@@ -212,3 +212,8 @@ ol.route li { counter-increment: stop; padding: 0.25rem 0.6rem; background: var(
 ol.route li::before { content: counter(stop) ". "; font-weight: bold; }
 ul.list.places li:nth-child(even) > span { margin-left: 1rem; }
 @media (max-width: 36rem) { ul.list.places li:nth-child(even) > span { margin-left: 0; } }
+
+.map-net { --tm-vis: var(--face); --tm-liv: var(--face); }
+.net-line { stroke: var(--mark); stroke-width: 3; }
+.net-label { fill: var(--ink); font-size: 18px; font-family: inherit; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+.map-dot.off { fill: none; stroke-dasharray: 3 2; }
