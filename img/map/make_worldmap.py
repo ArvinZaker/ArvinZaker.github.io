@@ -9,7 +9,8 @@ X = lambda lon: (lon + 180) * W / 360
 Y = lambda lat: (84 - lat) * W / 360
 H = round(Y(-58))
 VIS = {"Iran": "iran", "United Kingdom": "uk", "Tanzania": "tanzania", "United Arab Emirates": "uae", "Italy": "italy",
-       "Austria": "austria", "Canada": "canada", "United States of America": "usa", "Germany": "germany"}
+       "Austria": "austria", "Canada": "canada", "United States of America": "usa", "Germany": "germany",
+       "Lebanon": "lebanon", "Syria": "syria"}
 STEP = 0.8   # minimum spacing between kept points, in map units (1000 across the world)
 topo = json.load(open(sys.argv[1]))
 sx, sy = topo["transform"]["scale"]; tx, ty = topo["transform"]["translate"]

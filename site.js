@@ -54,7 +54,8 @@
     var W0 = 1000, H0 = 394, VB = [0, 0, W0, H0];
     var lx = function (lon) { return (lon + 180) * W0 / 360; }, ly = function (lat) { return (84 - lat) * W0 / 360; };
     var BOX = { iran: [44, 25, 63, 40], uk: [-8.5, 49.5, 2.5, 59], usa: [-125, 24, -66, 50], canada: [-132, 41, -52, 62], tanzania: [29, -12, 41, -1],
-      uae: [51, 22, 57, 26.5], italy: [6, 36, 19, 47.5], austria: [9, 46, 17.5, 49.5], germany: [5.5, 47, 15.5, 55.5] };
+      uae: [51, 22, 57, 26.5], italy: [6, 36, 19, 47.5], austria: [9, 46, 17.5, 49.5], germany: [5.5, 47, 15.5, 55.5],
+      lebanon: [35, 33, 36.8, 34.8], syria: [35.5, 32, 42.5, 37.5], 'canada-west': [-125.5, 48, -113.5, 52], 'canada-east': [-80.5, 43.5, -72.5, 46] };
     var reset = document.querySelector('.map-reset');
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     function scale() {
@@ -64,7 +65,10 @@
       wmap.querySelectorAll('.wm-label').forEach(function (t) {
         var c = t.previousElementSibling;
         t.setAttribute('font-size', 13 * u); t.style.strokeWidth = 4 * u;
-        t.setAttribute('x', parseFloat(c.getAttribute('cx')) + 9 * u); t.setAttribute('y', parseFloat(c.getAttribute('cy')) + 4 * u);
+        var side = t.parentNode.getAttribute('data-side') || 'r', cx = parseFloat(c.getAttribute('cx')), cy = parseFloat(c.getAttribute('cy'));
+        t.setAttribute('text-anchor', side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle');
+        t.setAttribute('x', cx + (side === 'l' ? -9 : side === 'r' ? 9 : 0) * u);
+        t.setAttribute('y', cy + (side === 'a' ? -9 : side === 'b' ? 19 : 4) * u);
       });
     }
     function fit(b) {
@@ -87,7 +91,7 @@
     }
     function zoom(k) {
       var box = k ? fit(BOX[k]) : [0, 0, W0, H0];
-      wmap.querySelectorAll('.wm-city').forEach(function (g) { g.classList.toggle('on', g.getAttribute('data-country') === k); });
+      wmap.querySelectorAll('.wm-city').forEach(function (g) { g.classList.toggle('on', (' ' + g.getAttribute('data-country') + ' ').indexOf(' ' + k + ' ') >= 0); });
       reset.setAttribute('aria-pressed', !k);
       document.querySelectorAll('[data-zoom]').forEach(function (e) { if (e.tagName === 'BUTTON' && e.classList.contains('place')) e.setAttribute('aria-pressed', e.getAttribute('data-zoom') === k); });
       go(box);
