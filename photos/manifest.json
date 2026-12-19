@@ -1,0 +1,4 @@
+{
+  "_how": "Copy a photo into this folder, then add a line to photos. key says where it shows: running, city, travel, chess, or cooking-<recipe id> such as cooking-carbonara. file is the file name here. caption and alt are optional.",
+  "photos": []
+}

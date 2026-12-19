@@ -1,0 +1,7 @@
+Photos
+
+1. Copy the photo into this folder (photos/).
+2. Add a line to the photos list in manifest.json, for example:
+   {"key": "running", "file": "seawall.jpg", "caption": "Seawall, Vancouver"}
+3. Keys: running, city, travel, chess, or cooking-<recipe id> (cooking-carbonara, cooking-dolmeh, cooking-tahdig, and so on).
+4. Photo slots stay hidden until a photo is listed.

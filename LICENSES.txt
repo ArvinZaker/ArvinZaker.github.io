@@ -1,0 +1,2 @@
+Icons: Lucide (ISC licence), https://lucide.dev, inlined in index.html.
+GifCities icon: animated GIF hotlinked from the Internet Archive Wayback Machine, https://web.archive.org/web/20091020073533/http://geocities.com/Heartland/Creek/4129/coffee.gif . Not copied into this repository. It comes from an archived GeoCities page and has no stated licence.
