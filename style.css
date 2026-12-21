@@ -147,6 +147,8 @@ h3 { margin: 0 0 0.75rem; line-height: 1.2; font-size: 1.15rem; display: flex; a
 h4 { margin: 0 0 0.75rem; line-height: 1.2; }
 .hobby { margin-top: 2rem; padding-top: 1rem; border-top: 3px double var(--hi); }
 .hobby:first-of-type { border-top: 0; margin-top: 1rem; }
+.coffee-gifs { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.coffee-gifs img { width: 128px; height: 128px; image-rendering: pixelated; }
 article { margin-top: 2rem; padding-top: 1rem; border-top: 3px double var(--hi); }
 article h4 { font-size: 1.3rem; margin: 0 0 0.5rem; }
 ul.list.index { display: flex; flex-wrap: wrap; gap: 0.7rem 0.9rem; }
